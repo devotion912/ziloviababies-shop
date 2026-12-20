@@ -6,50 +6,10 @@
 .product-detail{align-items:flex-start;justify-content:flex-start}.product-detail>div{width:100%}.product-detail p{font-size:10px;color:#7d8491;margin:4px 0 2px}.product-price{display:block;color:#c65382;font-size:13px;margin-top:3px}.collection-cta{text-align:center;margin:30px auto 0;max-width:560px}.collection-cta p{font-size:11px;color:#737d8c;margin:0 0 16px}.story-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:25px;background:linear-gradient(145deg,#fff2f7,#edf3fb);color:#263d68}.story-panel>span{font:42px 'Playfair Display',serif;color:#c65382}.story-panel strong{font:500 25px/1.35 'Playfair Display',serif}.story-panel small{font-size:9px;letter-spacing:.28em;color:#c65382}
 @media(max-width:560px){.product-detail h3{font-size:12px}.product-detail p{font-size:9px}.product-price{font-size:12px}}
 
-/* Photo framing correction: show the complete outfit without cutting it off. */                                                                           /* Zilovia Babies basket and product details */
-.cart-nav{border:1px solid #ead5df;background:#fff;color:#263d68;padding:9px 12px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
-.cart-nav span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:20px;background:#c65382;color:#fff}
-.product-image.clickable-product{cursor:pointer}
-.product-image.clickable-product img{transition:transform .25s ease}
-.product-image.clickable-product:hover img{transform:scale(1.035)}
-.product-detail{flex-wrap:wrap}
-.product-actions{display:flex;gap:7px;padding:10px 3px 0}
-.product-actions button{flex:1;min-height:34px;padding:7px 5px;border:1px solid #c65382;background:#fff;color:#b44776;font:600 9px 'DM Sans',sans-serif;cursor:pointer}
-.product-actions .add-product{background:#c65382;color:#fff}
-.shop-modal{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:18px}
-.shop-modal.is-open{display:flex}
-.shop-modal-backdrop{position:absolute;inset:0;background:rgba(24,31,46,.58)}
-.shop-modal-panel{position:relative;z-index:1;width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;padding:28px;box-shadow:0 18px 60px #10182738}
-.modal-close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#f7edf2;color:#263d68;font-size:25px;cursor:pointer}
-.modal-product-layout{display:grid;grid-template-columns:1fr 1fr;gap:27px;align-items:center}
-.modal-product-photo{height:360px;background:#f8f5f6}
-.modal-product-photo img{width:100%;height:100%;object-fit:contain}
-.modal-product-info h2,.cart-modal-panel h2{font:500 32px/1.2 'Playfair Display',serif;color:#263d68;margin:0 0 10px}
-.modal-price{font-weight:700;color:#c65382;font-size:17px;margin:0 0 12px}
-.modal-description,.modal-note{font-size:10px;line-height:1.7;color:#7b8290}
-.modal-product-info label{display:block;margin:13px 0 5px;color:#263d68;font-size:10px;font-weight:700}
-.modal-product-info input,.cart-item-details input{width:100%;padding:10px;border:1px solid #eadfe5;background:#fff;color:#263d68;font:12px 'DM Sans',sans-serif}
-.modal-add{border:0;margin-top:17px;cursor:pointer}
-.cart-modal-panel{width:min(570px,100%)}
-.cart-items{margin:18px 0}
-.empty-basket{padding:22px;background:#fcf8fa;color:#737d8c;font-size:12px;text-align:center}
-.cart-item{display:grid;grid-template-columns:76px 1fr;gap:13px;padding:13px 0;border-bottom:1px solid #f0e8ed}
-.cart-item>img{width:76px;height:94px;object-fit:contain;background:#faf7f8}
-.cart-item-details{display:flex;flex-direction:column;gap:5px}
-.cart-item-details>strong{font:500 16px 'Playfair Display',serif;color:#263d68}
-.cart-item-details label{font-size:9px;color:#737d8c}
-.cart-item-details input{max-width:160px;padding:6px}
-.cart-item-details>span{font-size:10px;color:#c65382;font-weight:700}
-.quantity-controls{display:flex;align-items:center;gap:9px;margin-top:3px}
-.quantity-controls button{border:1px solid #ead5df;background:#fff;color:#263d68;min-width:27px;height:27px;cursor:pointer}
-.quantity-controls .remove-item{border:0;color:#b44776;font-size:10px;margin-left:7px}
-.quantity-controls span{font-size:11px;min-width:12px;text-align:center}
-.cart-total-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee4e9;padding:16px 0;color:#263d68;font-size:13px}
-.cart-total-row strong{font-size:20px;color:#c65382}
-.whatsapp-checkout{width:100%;justify-content:center;border:0;cursor:pointer;background:#168b55}
-.continue-shopping{display:block;margin:13px auto 0;border:0;background:transparent;color:#263d68;text-decoration:underline;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
-body.modal-open{overflow:hidden}
-@media(max-width:800px){.cart-nav{width:100%;text-align:center}.modal-product-layout{grid-template-columns:1fr}.modal-product-photo{height:245px}.shop-modal-panel{padding:22px 17px}}
-@media(max-width:560px){.product-actions{flex-direction:column;gap:5px}.product-actions button{min-height:31px}.shop-modal{padding:9px}.shop-modal-panel{max-height:94vh}.modal-product-photo{height:210px}.cart-item{grid-template-columns:65px 1fr}.cart-item>img{width:65px;height:82px}}         
+/* Photo framing correction: show the complete outfit without cutting it off. */
 .product-image img{object-fit:contain!important;background:#fff;}
 .hero-photo>img{object-fit:contain!important;background:#fff;}
+
+/* 15% promotion and expanded 23-product catalogue */
+.offer-banner{display:flex;align-items:center;gap:14px;background:#fff0f5;border:1px solid #f0d3df;padding:13px 16px;margin:0 0 20px;color:#263d68}.offer-banner strong{font:600 18px 'DM Sans',sans-serif;color:#c65382;white-space:nowrap}.offer-banner span{font-size:10px;color:#6e7888}.sale-badge{background:#c65382!important;color:#fff!important;font-weight:700!important}.price-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:5px}.price-line del{font-size:10px;color:#999}.product-price{display:inline-block;margin:0!important;font-size:15px!important}.order-product{display:inline-block;margin-top:9px;background:#263d68;color:#fff;padding:7px 10px;font-size:9px;font-weight:700;letter-spacing:.02em}.product-detail{padding-top:10px}.product-detail h3{font-size:15px}.product-image img{object-fit:contain!important;background:#fff}
+@media(max-width:560px){.offer-banner{padding:10px;gap:9px}.offer-banner strong{font-size:15px}.offer-banner span{font-size:9px}.product-detail h3{font-size:11px}.product-price{font-size:13px!important}.order-product{font-size:8px;padding:6px 8px}}
