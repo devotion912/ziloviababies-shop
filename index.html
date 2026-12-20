@@ -25,7 +25,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div class="topline">Little looks. Lovely moments. Delivery available across Nigeria.</div>
 <header><a class="logo" href="#top"><span class="monogram">Z</span><span>ZILOVIA<small>BABIES</small></span></a>
 <button class="menu" aria-label="Toggle navigation">☰</button>
-<nav><a href="#shop">Our collection</a><a href="#story">Our story</a><a href="#ordering">How to order</a><a class="navbutton" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank">WhatsApp us ↗</a></nav></header>
+<nav><a href="#shop">Our collection</a><a href="#story">Our story</a><a href="#ordering">How to order</a><button class="cart-nav" id="openCart" type="button">Basket <span id="cartCount">0</span></button><a class="navbutton" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank">WhatsApp us ↗</a></nav></header>
 <main id="top">
 <section class="hero">
 <div class="hero-copy"><p class="eyebrow">THOUGHTFUL FINDS FOR LITTLE ONES</p><h1>Beautiful beginnings,<br><em>beautifully dressed.</em></h1>
@@ -37,20 +37,193 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="promise"><span>♡ New outfits & premium thrift</span><span>✿ Thoughtfully selected</span><span>⌁ Delivery available</span></section>
 <section class="shop section" id="shop"><div class="heading"><div><p class="eyebrow">THE ZILOVIA COLLECTION</p><h2>Little outfits, <em>lovingly selected.</em></h2></div><p>A small selection from our collection. Explore more styles through our WhatsApp catalogue.</p></div>
 <div class="products">
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Golden%20Bloom%20Dress.jpeg" alt="Golden Bloom Dress" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Golden Bloom Dress</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Mickey%20Mouse%20outfit.jpeg" alt="Mickey Mouse Outfit" onerror="(function(img){var names=['Mickey Mouse outfit..jpeg','Mickey Mouse outfit.jpeg','Mickey Mouse outfit .jpeg','Mickey Mouse outfit ..jpeg','Mickey Mouse Outfit.jpeg','Mickey Mouse Outfit..jpeg'];var i=Number(img.dataset.tryIndex||0)+1;img.dataset.tryIndex=i;if(i<names.length){img.src='images/'+encodeURIComponent(names[i]);}else{img.style.display='none';img.parentElement.classList.add('empty-product');}})(this)"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Mickey Mouse Outfit</h3><p>Size: 12M</p><strong class="product-price">₦19,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Little%20Gentleman%20Blue.jpeg" alt="Little Gentleman Blue" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Little Gentleman Blue</h3><p>Size: 9M</p><strong class="product-price">₦15,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Denim%20Dungaree.jpeg" alt="Denim Dungaree" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Denim Dungaree</h3><p>Size: 12M</p><strong class="product-price">₦16,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Peach%20Blossom%20Princess%20Dress.jpeg" alt="Peach Blossom Princess Dress" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Peach Blossom Princess Dress</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Olive%20green%20shirt%20with%20a%20Jean%20Trouser.jpeg" alt="Olive Green Shirt with a Jean Trouser" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Olive Green Shirt with a Jean Trouser</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Luxury%20White%20Baby%20Girl%20Outfit.jpeg" alt="Luxury White Baby Girl Outfit" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Luxury White Baby Girl Outfit</h3><p>Size: 3M–6M</p><strong class="product-price">₦19,500</strong></div></div></article>
-<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Navy-Polka%20dot%20outfit.jpeg" alt="Navy Polka-Dot Outfit" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Navy Polka-Dot Outfit</h3><p>Size: 6M</p><strong class="product-price">₦17,500</strong></div></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Golden%20Bloom%20Dress.jpeg" alt="Golden Bloom Dress" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Golden Bloom Dress</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Mickey%20Mouse%20outfit.jpeg" alt="Mickey Mouse Outfit" onerror="(function(img){var names=['Mickey Mouse outfit..jpeg','Mickey Mouse outfit.jpeg','Mickey Mouse outfit .jpeg','Mickey Mouse outfit ..jpeg','Mickey Mouse Outfit.jpeg','Mickey Mouse Outfit..jpeg'];var i=Number(img.dataset.tryIndex||0)+1;img.dataset.tryIndex=i;if(i<names.length){img.src='images/'+encodeURIComponent(names[i]);}else{img.style.display='none';img.parentElement.classList.add('empty-product');}})(this)"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Mickey Mouse Outfit</h3><p>Size: 12M</p><strong class="product-price">₦19,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Little%20Gentleman%20Blue.jpeg" alt="Little Gentleman Blue" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Little Gentleman Blue</h3><p>Size: 9M</p><strong class="product-price">₦15,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Denim%20Dungaree.jpeg" alt="Denim Dungaree" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Denim Dungaree</h3><p>Size: 12M</p><strong class="product-price">₦16,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Peach%20Blossom%20Princess%20Dress.jpeg" alt="Peach Blossom Princess Dress" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Peach Blossom Princess Dress</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Olive%20green%20shirt%20with%20a%20Jean%20Trouser.jpeg" alt="Olive Green Shirt with a Jean Trouser" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Olive Green Shirt with a Jean Trouser</h3><p>Size: 6M</p><strong class="product-price">₦19,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Luxury%20White%20Baby%20Girl%20Outfit.jpeg" alt="Luxury White Baby Girl Outfit" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Luxury White Baby Girl Outfit</h3><p>Size: 3M–6M</p><strong class="product-price">₦19,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
+<article class="product"><div class="product-image"><img src="zilovia_babies_eight_products_updated/zilovia_babies_landing_page_v2/images/Navy-Polka%20dot%20outfit.jpeg" alt="Navy Polka-Dot Outfit" onerror="this.style.display='none';this.parentElement.classList.add('empty-product')"><span>FEATURED STYLE</span></div><div class="product-detail"><div><h3>Navy Polka-Dot Outfit</h3><p>Size: 6M</p><strong class="product-price">₦17,500</strong></div></div><div class="product-actions"><button type="button" class="view-product">View outfit</button><button type="button" class="add-product">Add to basket</button></div></article>
 </div><div class="collection-cta"><p>These are just a few of our lovely finds. Discover more styles in our WhatsApp catalogue.</p><a class="primary" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20love%20to%20see%20your%20available%20outfits%20and%20place%20an%20order." target="_blank" rel="noopener">SHOP ON WHATSAPP ↗</a></div></section>
 <section class="story section" id="story"><div class="story-image story-panel"><span>♡</span><strong>For little wardrobes<br>and the memories they make.</strong><small>ZILOVIA BABIES</small></div><div><p class="eyebrow">A LITTLE ABOUT ZILOVIA</p><h2>Getting them dressed should feel <em>lovely.</em></h2><p>At Zilovia Babies, we believe the little things matter. We bring together new outfits and carefully selected premium thrift for babies and toddlers, helping parents find lovely pieces for everyday play, outings and special memories.</p><p>We want choosing your little one's outfit to feel personal, simple and joyful.</p><a class="underlink" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies!" target="_blank">Say hello to us ↗</a></div></section>
-<section class="ordering section" id="ordering"><p class="eyebrow">SIMPLE TO ORDER · PERSONAL SERVICE</p><h2>Three little steps to their <em>next favourite.</em></h2><div class="steps"><div><i>01</i><h3>Choose an outfit</h3><p>Browse the pictures or ask us to share what's available.</p></div><div><i>02</i><h3>Send a screenshot</h3><p>Message us on WhatsApp and tell us your child's size.</p></div><div><i>03</i><h3>Confirm with us</h3><p>We'll confirm availability, price and delivery details before payment.</p></div></div><a class="primary" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank">Place an order on WhatsApp ↗</a></section>
+<section class="ordering section" id="ordering"><p class="eyebrow">SIMPLE TO ORDER · PERSONAL SERVICE</p><h2>Three little steps to their <em>next favourite.</em></h2><div class="steps"><div><i>01</i><h3>View an outfit</h3><p>Tap an outfit to see its photo, price and size details.</p></div><div><i>02</i><h3>Add to your basket</h3><p>Select the size and quantity for each outfit you love.</p></div><div><i>03</i><h3>Order on WhatsApp</h3><p>Send your selected outfits to us together. We confirm availability and delivery before payment.</p></div></div><a class="primary" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank">Place an order on WhatsApp ↗</a></section>
 <section class="delivery"><div><p class="eyebrow">FROM IPAJA, LAGOS TO YOU</p><h2>Little looks, delivered with care.</h2><p>Delivery is available within Lagos and to locations across Nigeria. Send us your location on WhatsApp so we can confirm the delivery fee.</p></div><div class="delivery-mark">♡<small>made for<br>little moments</small></div></section>
 <section class="contact section"><p class="eyebrow">WE'RE HERE TO HELP</p><h2>Let's find something lovely.</h2><p>Questions about an outfit, size or delivery? Send us a message. We'd be happy to help.</p><a class="primary" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%20have%20an%20enquiry." target="_blank">Chat with Zilovia Babies ↗</a><div class="social"><a href="https://www.instagram.com/ziloviababies.ng/" target="_blank">Instagram ↗</a><a href="https://www.tiktok.com/@ziloviababies.ng" target="_blank">TikTok ↗</a><a href="https://www.facebook.com/ziloviababies.ng" target="_blank">Facebook ↗</a></div></section>
 </main><footer><a class="logo" href="#top"><span class="monogram">Z</span><span>ZILOVIA<small>BABIES</small></span></a><p>Beautiful Beginnings, Beautifully Dressed.</p><small>© <span id="year"></span> Zilovia Babies</small></footer>
+
+<div class="shop-modal" id="productModal" aria-hidden="true">
+  <div class="shop-modal-backdrop" data-close-modal></div>
+  <section class="shop-modal-panel product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+    <div class="modal-product-layout">
+      <div class="modal-product-photo"><img id="modalProductImage" src="" alt=""></div>
+      <div class="modal-product-info">
+        <p class="eyebrow">A LITTLE LOOK TO LOVE</p>
+        <h2 id="modalProductName"></h2>
+        <p id="modalProductPrice" class="modal-price"></p>
+        <p id="modalProductDescription" class="modal-description">A lovely find from the Zilovia Babies collection.</p>
+        <label for="modalProductSize">Preferred size</label>
+        <input id="modalProductSize" type="text" maxlength="30">
+        <label for="modalProductQty">Quantity</label>
+        <input id="modalProductQty" type="number" min="1" max="20" value="1">
+        <button class="primary modal-add" id="modalAddToCart" type="button">Add to basket</button>
+        <p class="modal-note">No payment is taken on this website. Availability is confirmed personally on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="shop-modal" id="cartModal" aria-hidden="true">
+  <div class="shop-modal-backdrop" data-close-modal></div>
+  <section class="shop-modal-panel cart-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+    <p class="eyebrow">YOUR SELECTED LITTLE FINDS</p>
+    <h2 id="cartHeading">Your basket</h2>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-total-row"><span>Estimated total</span><strong id="cartTotal">₦0</strong></div>
+    <p class="modal-note">Zilovia Babies will confirm stock, delivery fees and payment arrangements with you on WhatsApp.</p>
+    <button class="primary whatsapp-checkout" id="whatsappCheckout" type="button">Send basket to WhatsApp ↗</button>
+    <button class="continue-shopping" type="button" data-close-modal>Continue shopping</button>
+  </section>
+</div>
+
 <a class="float-wa" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies!" target="_blank" aria-label="WhatsApp">✆</a>
-<script>document.getElementById('year').textContent=new Date().getFullYear();const m=document.querySelector('.menu'),n=document.querySelector('nav');m.addEventListener('click',()=>n.classList.toggle('show'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('show')));</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuButton = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+menuButton.addEventListener('click', () => nav.classList.toggle('show'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('show')));
+
+const shopPhone = '2347016470286';
+const basket = [];
+const productCards = [...document.querySelectorAll('.product')];
+const productData = productCards.map((card, index) => {
+  const img = card.querySelector('.product-image img');
+  const name = card.querySelector('h3')?.textContent.trim() || 'Baby outfit';
+  const size = card.querySelector('.product-detail p')?.textContent.replace(/^Size:\\s*/i, '').trim() || '';
+  const priceText = card.querySelector('.product-price')?.textContent.trim() || 'Price to be confirmed';
+  const price = Number(priceText.replace(/[^\\d]/g, '')) || 0;
+  return {id:index, name, size, price, priceText, image:img?.getAttribute('src') || '', alt:img?.alt || name};
+});
+const productModal = document.getElementById('productModal');
+const cartModal = document.getElementById('cartModal');
+let activeProduct = null;
+
+function openShopModal(modal) {
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+function closeShopModals() {
+  document.querySelectorAll('.shop-modal.is-open').forEach(modal => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  document.body.classList.remove('modal-open');
+}
+document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeShopModals));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShopModals(); });
+
+function trackPixel(eventName, details) {
+  if (window.ttq && typeof window.ttq.track === 'function') {
+    try { window.ttq.track(eventName, details || {}); } catch (e) {}
+  }
+}
+function showProduct(product) {
+  activeProduct = product;
+  document.getElementById('modalProductImage').src = product.image;
+  document.getElementById('modalProductImage').alt = product.alt;
+  document.getElementById('modalProductName').textContent = product.name;
+  document.getElementById('modalProductPrice').textContent = product.priceText;
+  document.getElementById('modalProductSize').value = product.size;
+  document.getElementById('modalProductQty').value = 1;
+  openShopModal(productModal);
+  trackPixel('ViewContent', {content_type:'product', content_id:String(product.id), content_name:product.name, value:product.price, currency:'NGN'});
+}
+function addToBasket(product, size, quantity) {
+  const chosenSize = (size || product.size || 'To be confirmed').trim();
+  const qty = Math.max(1, Math.min(20, Number(quantity) || 1));
+  const existing = basket.find(item => item.id === product.id && item.size.toLowerCase() === chosenSize.toLowerCase());
+  if (existing) existing.quantity = Math.min(20, existing.quantity + qty);
+  else basket.push({...product, size:chosenSize, quantity:qty});
+  updateBasket();
+  trackPixel('AddToCart', {content_type:'product', content_id:String(product.id), content_name:product.name, quantity:qty, value:product.price*qty, currency:'NGN'});
+}
+productCards.forEach((card, index) => {
+  const product = productData[index];
+  const imageArea = card.querySelector('.product-image');
+  imageArea.classList.add('clickable-product');
+  imageArea.setAttribute('role', 'button');
+  imageArea.setAttribute('tabindex', '0');
+  imageArea.setAttribute('aria-label', 'View ' + product.name);
+  imageArea.addEventListener('click', () => showProduct(product));
+  imageArea.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showProduct(product); }
+  });
+  card.querySelector('h3').addEventListener('click', () => showProduct(product));
+  card.querySelector('.view-product')?.addEventListener('click', () => showProduct(product));
+  card.querySelector('.add-product')?.addEventListener('click', () => showProduct(product));
+});
+document.getElementById('modalAddToCart').addEventListener('click', () => {
+  if (!activeProduct) return;
+  addToBasket(activeProduct, document.getElementById('modalProductSize').value, document.getElementById('modalProductQty').value);
+  closeShopModals();
+});
+function updateBasket() {
+  const count = basket.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = count;
+  const container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  if (!basket.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-basket';
+    empty.textContent = 'Your basket is empty. Browse the collection and add an outfit you love.';
+    container.append(empty);
+  } else {
+    basket.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      const img = document.createElement('img');
+      img.src = item.image; img.alt = item.alt;
+      const details = document.createElement('div');
+      details.className = 'cart-item-details';
+      const name = document.createElement('strong'); name.textContent = item.name;
+      const sizeLabel = document.createElement('label'); sizeLabel.textContent = 'Size';
+      const sizeInput = document.createElement('input');
+      sizeInput.value = item.size; sizeInput.maxLength = 30; sizeInput.setAttribute('aria-label', 'Size for ' + item.name);
+      sizeInput.addEventListener('change', () => { item.size = sizeInput.value.trim() || item.size; });
+      const price = document.createElement('span');
+      price.textContent = item.price ? item.priceText + ' each' : 'Price to be confirmed';
+      const controls = document.createElement('div'); controls.className = 'quantity-controls';
+      const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label','Reduce quantity');
+      const qty = document.createElement('span'); qty.textContent = item.quantity;
+      const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label','Increase quantity');
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-item'; remove.textContent = 'Remove';
+      minus.addEventListener('click', () => { item.quantity--; if (item.quantity < 1) basket.splice(index,1); updateBasket(); });
+      plus.addEventListener('click', () => { item.quantity = Math.min(20,item.quantity+1); updateBasket(); });
+      remove.addEventListener('click', () => { basket.splice(index,1); updateBasket(); });
+      controls.append(minus, qty, plus, remove);
+      details.append(name, sizeLabel, sizeInput, price, controls);
+      row.append(img, details); container.append(row);
+    });
+  }
+  const total = basket.reduce((sum,item) => sum + item.price*item.quantity,0);
+  document.getElementById('cartTotal').textContent = '₦' + total.toLocaleString('en-NG');
+}
+document.getElementById('openCart').addEventListener('click', () => { updateBasket(); openShopModal(cartModal); });
+document.getElementById('whatsappCheckout').addEventListener('click', () => {
+  if (!basket.length) {
+    const container = document.getElementById('cartItems');
+    container.textContent = 'Your basket is empty. Add an outfit before sending your order.';
+    return;
+  }
+  const total = basket.reduce((sum,item) => sum + item.price*item.quantity,0);
+  const lines = basket.map((item,i) => `${i+1}. ${item.name}\\nSize: ${item.size}\\nQuantity: ${item.quantity}\\nPrice: ${item.price ? '₦'+(item.price*item.quantity).toLocaleString('en-NG') : 'To be confirmed'}`);
+  const message = `Hello Zilovia Babies! I would like to enquire about these outfits:\\n\\n${lines.join('\\n\\n')}\\n\\nEstimated total: ₦${total.toLocaleString('en-NG')}\\n\\nPlease confirm availability and delivery fee. Thank you!`;
+  trackPixel('Contact', {content_type:'product', value:total, currency:'NGN'});
+  window.open('https://wa.me/' + shopPhone + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+});
+updateBasket();
+</script>
 </body></html>
