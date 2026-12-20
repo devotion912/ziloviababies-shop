@@ -101,10 +101,13 @@ const productCards = [...document.querySelectorAll('.product')];
 const productData = productCards.map((card, index) => {
   const img = card.querySelector('.product-image img');
   const name = card.querySelector('h3')?.textContent.trim() || 'Baby outfit';
-  const size = card.querySelector('.product-detail p')?.textContent.replace(/^Size:\\s*/i, '').trim() || '';
-  const priceText = card.querySelector('.product-price')?.textContent.trim() || 'Price to be confirmed';
-  const price = Number(priceText.replace(/[^\\d]/g, '')) || 0;
-  return {id:index, name, size, price, priceText, image:img?.getAttribute('src') || '', alt:img?.alt || name};
+  const rawSize = card.querySelector('.product-detail p')?.textContent || '';
+  const size = rawSize.replace(/^\s*Size:\s*/i, '').trim() || 'Not specified';
+  // Read the displayed product price and keep only its numeric digits.
+  const priceText = card.querySelector('.product-price')?.textContent.trim() || '';
+  const digits = priceText.replace(/[^0-9]/g, '');
+  const price = digits ? Number(digits) : 0;
+  return {id:index, name, size, price, priceText: price ? '₦' + price.toLocaleString('en-NG') : 'Price to be confirmed', image:img?.getAttribute('src') || '', alt:img?.alt || name};
 });
 const productModal = document.getElementById('productModal');
 const cartModal = document.getElementById('cartModal');
@@ -219,8 +222,12 @@ document.getElementById('whatsappCheckout').addEventListener('click', () => {
     return;
   }
   const total = basket.reduce((sum,item) => sum + item.price*item.quantity,0);
-  const lines = basket.map((item,i) => `${i+1}. ${item.name}\\nSize: ${item.size}\\nQuantity: ${item.quantity}\\nPrice: ${item.price ? '₦'+(item.price*item.quantity).toLocaleString('en-NG') : 'To be confirmed'}`);
-  const message = `Hello Zilovia Babies! I would like to enquire about these outfits:\\n\\n${lines.join('\\n\\n')}\\n\\nEstimated total: ₦${total.toLocaleString('en-NG')}\\n\\nPlease confirm availability and delivery fee. Thank you!`;
+  const lines = basket.map((item,i) => {
+    const unitPrice = item.price ? '₦' + item.price.toLocaleString('en-NG') : 'To be confirmed';
+    const subtotal = item.price ? '₦' + (item.price * item.quantity).toLocaleString('en-NG') : 'To be confirmed';
+    return `${i+1}. ${item.name}\n   Size: ${String(item.size).replace(/^\s*Size:\s*/i, '').trim()}\n   Quantity: ${item.quantity}\n   Unit price: ${unitPrice}\n   Subtotal: ${subtotal}`;
+  });
+  const message = `Hello Zilovia Babies!\n\nI would like to place an order for the following outfits:\n\n${lines.join('\n\n')}\n\nORDER SUMMARY\nTotal: ₦${total.toLocaleString('en-NG')}\nDelivery fee: Please confirm\n\nKindly confirm outfit availability and the delivery fee. I will arrange payment with you on WhatsApp.\n\nThank you!`;
   trackPixel('Contact', {content_type:'product', value:total, currency:'NGN'});
   window.open('https://wa.me/' + shopPhone + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
 });
