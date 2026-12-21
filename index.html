@@ -25,7 +25,27 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 .view-outfit{border:1px solid #263d68;color:#263d68;background:#fff}
 .add-to-cart{border:1px solid #263d68;background:#263d68;color:#fff}
 .add-to-cart:hover{opacity:.88}
-.zb-cart{margin:38px 0 28px;padding:24px;border:1px solid #e7dce1;border-radius:8px;background:#fff}
+.zb-cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);height:100dvh;overflow-y:auto;margin:0;padding:26px 22px 32px;border:0;border-left:1px solid #e7dce1;border-radius:0;background:#fff;z-index:1002;transform:translateX(105%);transition:transform .28s ease;box-shadow:-12px 0 35px rgba(20,25,40,.16)}
+.zb-cart.is-open{transform:translateX(0)}
+.zb-cart-backdrop{position:fixed;inset:0;background:rgba(15,20,32,.48);z-index:1001;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.zb-cart-backdrop.is-open{opacity:1;visibility:visible}
+.zb-cart-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.zb-cart-close,.zb-preview-close{border:0;background:#f3eef0;border-radius:50%;width:40px;height:40px;font-size:23px;cursor:pointer}
+.zb-cart-trigger{margin-left:16px;border:1px solid #263d68;background:#263d68;color:#fff;border-radius:30px;padding:10px 15px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.zb-cart-trigger span{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px;border-radius:50px;background:#fff;color:#263d68;font-weight:700}
+.zb-preview{position:fixed;inset:0;z-index:1005;background:rgba(15,20,32,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.zb-preview.is-open{display:flex}
+.zb-preview-card{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);gap:24px;width:min(820px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.zb-preview-image{width:100%;height:100%;max-height:560px;min-height:260px;object-fit:contain;background:#faf8f8;border-radius:8px}
+.zb-preview-info{align-self:center;padding:12px 8px 12px 0}
+.zb-preview-kicker{font-size:11px;letter-spacing:1.5px;color:#9b6b7e;font-weight:700;text-transform:uppercase}
+.zb-preview-title{font:600 27px 'Playfair Display',serif;color:#263d68;margin:12px 0}
+.zb-preview-price{font-size:24px;font-weight:700;color:#263d68;margin:12px 0}
+.zb-preview-size{padding:14px 15px;background:#f8f3f5;border-radius:8px;margin:18px 0;color:#333}
+.zb-preview-size strong{display:block;margin-top:5px;font-size:18px;color:#263d68}
+.zb-preview-note{font-size:13px;line-height:1.6;color:#666}
+.zb-preview-add{width:100%;margin-top:16px;background:#263d68;color:#fff;border:0;border-radius:5px;padding:14px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.zb-preview-close{position:absolute;top:12px;right:12px;z-index:2}
 .zb-cart h2{margin:0 0 8px}
 .zb-cart-empty{color:#666;margin:10px 0}
 .zb-cart-row{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}
@@ -37,14 +57,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 .zb-checkout{display:inline-block;background:#263d68;color:#fff;text-decoration:none;border:0;border-radius:4px;padding:13px 20px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
 .zb-checkout:disabled{opacity:.45;cursor:not-allowed}
 .zb-cart-count{font-weight:700;color:#c65382}
-@media(max-width:600px){.zb-cart{padding:16px}.zb-cart-row{grid-template-columns:1fr auto;gap:8px}.zb-cart-row .zb-line-total{grid-column:1}.zb-cart-row .zb-remove{grid-column:2;grid-row:2}.zb-cart-total{font-size:16px}}
+@media(max-width:650px){.zb-preview-card{grid-template-columns:1fr;gap:12px;padding:16px;max-height:94vh}.zb-preview-image{height:42vh;min-height:190px}.zb-preview-info{padding:4px 2px 8px}.zb-preview-title{font-size:23px}.zb-cart{padding:20px 16px}.zb-cart-row{grid-template-columns:1fr auto;gap:8px}.zb-cart-row .zb-line-total{grid-column:1}.zb-cart-row .zb-remove{grid-column:2;grid-row:2}.zb-cart-total{font-size:16px}}
+@media(max-width:420px){.zb-cart-trigger{padding:8px 10px;margin-left:6px;font-size:12px}}
 </style>
 </head>
 <body>
 <div class="topline">SPECIAL OFFER · ENJOY 15% OFF SELECTED LITTLE LOOKS · DELIVERY AVAILABLE ACROSS NIGERIA</div>
 <header><a class="logo" href="#top"><span class="monogram">Z</span><span>ZILOVIA<small>BABIES</small></span></a>
 <button class="menu" aria-label="Toggle navigation">☰</button>
-<nav><a href="#shop">Our collection</a><a href="#story">Our story</a><a href="#ordering">How to order</a><a class="navbutton" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank">WhatsApp us ↗</a></nav></header>
+<nav><a href="#shop">Our collection</a><a href="#story">Our story</a><a href="#ordering">How to order</a><a class="navbutton" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank">WhatsApp us ↗</a></nav><button class="zb-cart-trigger" id="zb-cart-trigger" type="button" aria-label="Open shopping cart">🛍 Cart <span id="zb-cart-badge">0</span></button></header>
 <main id="top">
 <section class="hero">
 <div class="hero-copy"><p class="eyebrow">THOUGHTFUL FINDS FOR LITTLE ONES</p><h1>Beautiful beginnings,<br><em>beautifully dressed.</em></h1>
@@ -196,13 +217,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div class="product-actions"><a class="view-outfit" href="images/23.jpeg" target="_blank" rel="noopener">View Outfit ↗</a><button class="add-to-cart" type="button">Add to Cart</button></div>
 </div></div></article>
 </div>
-<section class="zb-cart" id="shopping-cart" aria-live="polite">
-<h2>Your Shopping Cart <span class="zb-cart-count" id="zb-cart-count">(0)</span></h2>
+<div class="zb-cart-backdrop" id="zb-cart-backdrop"></div>
+<section class="zb-cart" id="shopping-cart" aria-live="polite" aria-label="Your shopping cart">
+<div class="zb-cart-top"><h2>Your Shopping Cart <span class="zb-cart-count" id="zb-cart-count">(0)</span></h2><button class="zb-cart-close" id="zb-cart-close" type="button" aria-label="Close cart">×</button></div>
 <p class="zb-cart-empty" id="zb-cart-empty">Your cart is empty. Add an outfit from the collection above.</p>
 <div id="zb-cart-items"></div>
 <div class="zb-cart-total"><span>Total amount</span><span id="zb-cart-total">₦0</span></div>
 <button class="zb-checkout" id="zb-checkout" type="button" disabled>Order on WhatsApp ↗</button>
 </section>
+<div class="zb-preview" id="zb-preview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Outfit details"><div class="zb-preview-card"><button class="zb-preview-close" id="zb-preview-close" type="button" aria-label="Close outfit preview">×</button><img class="zb-preview-image" id="zb-preview-image" src="" alt=""><div class="zb-preview-info"><p class="zb-preview-kicker">Zilovia Babies · Outfit details</p><h2 class="zb-preview-title" id="zb-preview-title"></h2><p class="zb-preview-price" id="zb-preview-price"></p><div class="zb-preview-size">Available size<strong id="zb-preview-size-value"></strong></div><p class="zb-preview-note">This is the size currently listed as available for this outfit. Please contact us on WhatsApp if you need help confirming fit or availability.</p><button class="zb-preview-add" id="zb-preview-add" type="button">Add this outfit to cart</button></div></div></div>
 <div class="collection-cta"><p>These are just a few of our lovely finds. Discover more styles in our WhatsApp catalogue.</p><a class="primary" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies%2C%20I%27d%20love%20to%20see%20your%20available%20outfits%20and%20place%20an%20order." target="_blank" rel="noopener">SHOP ON WHATSAPP ↗</a></div></section>
 <section class="story section" id="story"><div class="story-image story-panel"><span>♡</span><strong>For little wardrobes<br>and the memories they make.</strong><small>ZILOVIA BABIES</small></div><div><p class="eyebrow">A LITTLE ABOUT ZILOVIA</p><h2>Getting them dressed should feel <em>lovely.</em></h2><p>At Zilovia Babies, we believe the little things matter. We bring together new outfits and carefully selected premium thrift for babies and toddlers, helping parents find lovely pieces for everyday play, outings and special memories.</p><p>We want choosing your little one's outfit to feel personal, simple and joyful.</p><a class="underlink" href="https://wa.me/2347016470286?text=Hello%20Zilovia%20Babies!" target="_blank">Say hello to us ↗</a></div></section>
 <section class="ordering section" id="ordering"><p class="eyebrow">SIMPLE TO ORDER · PERSONAL SERVICE</p><h2>Three little steps to their <em>next favourite.</em></h2><div class="steps"><div><i>01</i><h3>Choose an outfit</h3><p>Browse the pictures or add your chosen outfits to the cart.</p></div><div><i>02</i><h3>Review your cart</h3><p>Check the outfits, sizes, quantities and total before sending your order.</p></div><div><i>03</i><h3>Confirm with us</h3><p>We'll confirm availability and delivery details with you on WhatsApp.</p></div></div><a class="primary" href="#shopping-cart">View your shopping cart ↗</a></section>
@@ -218,6 +241,19 @@ if(menuButton&&nav){menuButton.addEventListener('click',()=>nav.classList.toggle
 (function(){
  const cart=new Map(),itemsBox=document.getElementById('zb-cart-items'),empty=document.getElementById('zb-cart-empty');
  const count=document.getElementById('zb-cart-count'),totalEl=document.getElementById('zb-cart-total'),checkout=document.getElementById('zb-checkout');
+ const badge=document.getElementById('zb-cart-badge'),cartPanel=document.getElementById('shopping-cart'),backdrop=document.getElementById('zb-cart-backdrop');
+ const openCart=()=>{cartPanel.classList.add('is-open');backdrop.classList.add('is-open');document.body.style.overflow='hidden';};
+ const closeCart=()=>{cartPanel.classList.remove('is-open');backdrop.classList.remove('is-open');document.body.style.overflow='';};
+ document.getElementById('zb-cart-trigger').addEventListener('click',openCart);
+ document.getElementById('zb-cart-close').addEventListener('click',closeCart);backdrop.addEventListener('click',closeCart);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closePreview();}});
+ const preview=document.getElementById('zb-preview'),previewImg=document.getElementById('zb-preview-image'),previewTitle=document.getElementById('zb-preview-title'),previewPrice=document.getElementById('zb-preview-price'),previewSize=document.getElementById('zb-preview-size-value');
+ let previewCard=null;
+ function closePreview(){preview.classList.remove('is-open');preview.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ function openPreview(card){previewCard=card;const img=card.querySelector('.product-image img'),name=(card.querySelector('h3')?.textContent||'').replace(/^\s*\d+\.\s*/,'').trim(),size=(card.querySelector('.product-detail p')?.textContent||'').replace(/^Size:\s*/i,'').trim(),price=card.querySelector('.product-price')?.textContent||'';previewImg.src=img.currentSrc||img.src;previewImg.alt=name;previewTitle.textContent=name;previewPrice.textContent=price;previewSize.textContent=size||'Please enquire';preview.classList.add('is-open');preview.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+ document.querySelectorAll('.view-outfit').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openPreview(link.closest('.product'));}));
+ document.getElementById('zb-preview-close').addEventListener('click',closePreview);preview.addEventListener('click',e=>{if(e.target===preview)closePreview();});
+ document.getElementById('zb-preview-add').addEventListener('click',()=>{if(previewCard){previewCard.querySelector('.add-to-cart').click();closePreview();}});
  const money=n=>'₦'+Math.round(n).toLocaleString('en-NG');
  const parsePrice=s=>Number((s||'').replace(/[^\d]/g,''))||0;
  function render(){
@@ -240,7 +276,7 @@ if(menuButton&&nav){menuButton.addEventListener('click',()=>nav.classList.toggle
      const remove=document.createElement('button');remove.type='button';remove.className='zb-remove';remove.textContent='Remove';remove.addEventListener('click',()=>{cart.delete(id);render();});
      row.append(info,controls,lineTotal,remove);itemsBox.appendChild(row);
    });
-   count.textContent='('+qty+')';totalEl.textContent=money(total);
+   count.textContent='('+qty+')';if(badge)badge.textContent=qty;totalEl.textContent=money(total);
    empty.hidden=cart.size>0;checkout.disabled=cart.size===0;
  }
  document.querySelectorAll('.product').forEach((card,index)=>{
@@ -255,7 +291,7 @@ if(menuButton&&nav){menuButton.addEventListener('click',()=>nav.classList.toggle
      if(cart.has(id))cart.get(id).qty++;else cart.set(id,{name,size,price,qty:1});
      if(window.ttq&&typeof window.ttq.track==='function')window.ttq.track('AddToCart',{content_type:'product',content_id:id,content_name:name,quantity:1,value:price,currency:'NGN'});
      render();
-     document.getElementById('shopping-cart').scrollIntoView({behavior:'smooth',block:'nearest'});
+
    });
  });
  checkout.addEventListener('click',()=>{
