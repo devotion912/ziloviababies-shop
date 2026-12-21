@@ -310,4 +310,135 @@ if(menuButton&&nav){menuButton.addEventListener('click',()=>nav.classList.toggle
  render();
 })();
 </script>
+  
+<script>
+(function () {
+  const money = n => '₦' + n.toLocaleString('en-NG');
+
+  // Update all 23 products using their original crossed-out prices.
+  document.querySelectorAll('.product').forEach(card => {
+    const oldPrice = card.querySelector('.price-line del');
+    const newPrice = card.querySelector('.product-price');
+    const badge = card.querySelector('.sale-badge');
+
+    if (!oldPrice || !newPrice) return;
+
+    const original = Number(oldPrice.textContent.replace(/[^\d]/g, ''));
+    const discounted = original - 1500;
+
+    if (discounted <= 0) return;
+
+    newPrice.textContent = money(discounted);
+
+    if (badge) {
+      badge.textContent = 'SAVE ₦1,500';
+      badge.classList.add('flat-discount-badge');
+    }
+  });
+
+  // Update the promotion wording.
+  const topline = document.querySelector('.topline');
+  if (topline) {
+    topline.textContent =
+      'SPECIAL OFFER · SAVE ₦1,500 ON EVERY OUTFIT · DELIVERY AVAILABLE ACROSS NIGERIA';
+  }
+
+  const headingText = document.querySelector('.heading > p');
+  if (headingText) {
+    headingText.textContent =
+      'Enjoy ₦1,500 off every one of our 23 featured outfits. The discounted price is shown on each outfit.';
+  }
+
+  const offer = document.querySelector('.offer-banner');
+  if (offer) {
+    offer.querySelector('strong').textContent = '₦1,500 OFF';
+    offer.querySelector('span').textContent =
+      'Save ₦1,500 on every outfit in this collection. Shop the offer while it lasts.';
+  }
+
+  // Show the original price and savings in the outfit preview.
+  const previewPrice = document.getElementById('zb-preview-price');
+
+  if (previewPrice) {
+    let savings = document.getElementById('zb-preview-savings');
+
+    if (!savings) {
+      savings = document.createElement('div');
+      savings.id = 'zb-preview-savings';
+      previewPrice.insertAdjacentElement('afterend', savings);
+    }
+
+    const updatePreviewSavings = () => {
+      const card = document.querySelector('.zb-preview.is-open');
+      if (!card) return;
+
+      const product = document.querySelector(
+        '.product:has(.product-price)'
+      );
+
+      const title = document.getElementById('zb-preview-title');
+      const matchingCard = [...document.querySelectorAll('.product')]
+        .find(item => {
+          const name = (item.querySelector('h3')?.textContent || '')
+            .replace(/^\s*\d+\.\s*/, '').trim();
+          return name === title.textContent;
+        });
+
+      if (!matchingCard) return;
+
+      const original = matchingCard.querySelector('.price-line del')?.textContent || '';
+      savings.innerHTML =
+        '<span class="preview-old-price">' + original + '</span>' +
+        '<span class="preview-save">You save ₦1,500</span>';
+    };
+
+    const observer = new MutationObserver(updatePreviewSavings);
+    observer.observe(previewPrice, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Add clear styling without needing to replace your existing style.css.
+  const style = document.createElement('style');
+  style.textContent = `
+    .sale-badge.flat-discount-badge {
+      background: #c65382 !important;
+      color: #fff !important;
+      font-size: 9px !important;
+      font-weight: 700 !important;
+      letter-spacing: .04em !important;
+    }
+    .price-line del {
+      color: #999;
+      text-decoration: line-through;
+    }
+    .product-price {
+      color: #c65382 !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+    }
+    #zb-preview-savings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: -7px;
+      font-size: 13px;
+    }
+    .preview-old-price {
+      color: #999;
+      text-decoration: line-through;
+    }
+    .preview-save {
+      color: #c65382;
+      font-weight: 700;
+    }
+    @media(max-width:560px) {
+      .product-price { font-size: 14px !important; }
+      .sale-badge.flat-discount-badge { font-size: 8px !important; }
+    }
+  `;
+  document.head.appendChild(style);
+})();
+</script>
+</body></html>
+
 </body></html>
